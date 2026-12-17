@@ -1,28 +1,64 @@
-import { BrowserRouter, Route, Routes } from 'react-router-dom';
+import {
+  HashRouter,
+  NavLink,
+  Route,
+  Routes,
+} from 'react-router-dom';
 
-import Header from './Components/Header/Header';
-import Devs from './templates/Devs';
+import { FiCloudRain } from 'react-icons/fi';
+
 import Home from './templates/Home';
-import Body from './Components/Body/Body';
+import Devs from './templates/Devs';
 
 import './App.css';
 
-
-
-const App = () => {
+export default function App() {
   return (
-    <>
-      <BrowserRouter>
-        <Header />
-        <Body>
-          <Routes>
-            <Route path="/" element={<Home />} />
-            <Route path="/devs" element={<Devs />} />
-          </Routes>
-        </Body>
-      </BrowserRouter>
-    </>
-  );
-};
+    <HashRouter>
 
-export default App;
+      <div className="app-shell">
+
+        <header className="site-header">
+
+          <NavLink to="/" className="brand">
+            <FiCloudRain />
+            <span>Vai Chuvê<span className="brand-accent">?</span></span>
+          </NavLink>
+
+          <nav className="navigation">
+            <NavLink to="/" end>
+              Previsão
+            </NavLink>
+
+            <NavLink to="/devs">
+              Desenvolvedores
+            </NavLink>
+          </nav>
+
+        </header>
+
+        <Routes>
+          <Route path="/" element={<Home />} />
+          <Route path="/devs" element={<Devs />} />
+          <Route path="*" element={<Home />} />
+        </Routes>
+
+        <footer className="site-footer">
+
+          <span>Vai Chuvê? © {new Date().getFullYear()}</span>
+
+          <a
+            href="https://open-meteo.com/"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Dados meteorológicos: Open-Meteo
+          </a>
+
+        </footer>
+
+      </div>
+
+    </HashRouter>
+  );
+}
