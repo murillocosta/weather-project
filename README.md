@@ -1,38 +1,59 @@
-# Vai Chuvê?
 
-Site de previsão do tempo para as principais cidades do Brasil desenvolvido a partir da API pública [Open Weather API](https://openweathermap.org/ "Open Weather's Home Page").
+# Vai Chuvê? 🌦️
 
-### :link: Link para aplicação [Vai Chuvê?](https://vaichuve.netlify.app/):
-  - https://vaichuve.netlify.app/
+A modern weather dashboard for Brazilian cities,
+built with React and Vite.
 
-### 🛠 Desenvolvimento:
-  
-  Esta aplicação foi desenvolvida utilizando [React.JS](https://pt-br.reactjs.org/).
+## Features
 
-  Bibliotecas:
-  - [react-router-dom](https://www.npmjs.com/package/react-router-dom)
-  - [react-simple-timestamp-to-date](https://www.npmjs.com/package/react-simple-timestamp-to-date)
-  - [react-icons](https://www.npmjs.com/package/react-icons)  
+- Current weather conditions
+- Seven-day weather forecast
+- Hourly temperature and precipitation probability
+- Brazilian city search and geocoding
+- Wind speed and direction
+- Atmospheric pressure and humidity
+- Sunrise and sunset information
+- Weather-responsive interface
+- Responsive desktop and mobile layouts
 
+## Technology Stack
 
+- React
+- Vite
+- JavaScript
+- CSS
+- React Router
+- React Icons
+- Open-Meteo API
 
+## Getting Started
 
-### :computer: Previews:
-##### Página de entrada:
-![image](https://user-images.githubusercontent.com/91096652/193610021-91c7dfa3-a9d9-4179-b554-730129299e66.png "Página de entrada preview")
+Install dependencies:
 
-##### Resultados:
-![image](https://user-images.githubusercontent.com/91096652/193610275-b0d83bb1-307c-4e60-b21e-e1107ab55888.png "Resultados preview")
+    npm ci
 
+Run the development server:
 
-##### Devs:
-![image](https://user-images.githubusercontent.com/91096652/193610383-3394d725-010a-4b31-a73b-9e65e307a957.png "Devs preview")
+    npm run dev
 
-##### Mobile Preview:
-![Sem título](https://user-images.githubusercontent.com/91096652/193611173-34c3aad5-12a8-451e-9b6b-89eba597c4eb.png "Mobile preview")
+Build for production:
 
+    npm run build
 
-### :man_technologist: Desenvolvedores:
+Preview the production build:
 
-- Lucas Passos - [Github](https://github.com/lucasbinho) - [Linkedin](https://www.linkedin.com/in/lucas--passos/)
-- Murillo Costa - [Github](https://github.com/murillocosta) - [Linkedin](https://www.linkedin.com/in/murillocosta/)
+    npm run preview
+
+## Weather Data
+
+Meteorological data is provided by
+[Open-Meteo](https://open-meteo.com/).
+
+The application uses weather model data and
+does not require an API key for eligible
+non-commercial use.
+
+## Developers
+
+- [Lucas Passos](https://github.com/LucasBinho)
+- [Murillo Costa](https://github.com/murillocosta)
