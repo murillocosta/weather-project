@@ -1,42 +1,101 @@
-import { DevCard } from "../Components/DevCard/DevCard";
+import {
+  FiGithub,
+  FiLinkedin,
+  FiMail,
+} from 'react-icons/fi';
 
-import { AiOutlineMail, AiOutlineLinkedin, AiOutlineGithub } from "react-icons/ai";
+import imageLucas from '../assets/lucaspassos.jfif';
+import imageMurillo from '../assets/murillocosta.jpg';
 
-import imageLucas from '../assets/lucaspassos.jfif'
-import ImageMurillo from '../assets/murillocosta.jpg'
+const desenvolvedores = [
+  {
+    nome: 'Lucas Passos',
+    imagem: imageLucas,
+    github: 'https://github.com/LucasBinho',
+    linkedin: 'https://www.linkedin.com/in/lucas--passos/',
+    email: 'lucas_passos@msn.com',
+  },
+  {
+    nome: 'Murillo Costa',
+    imagem: imageMurillo,
+    github: 'https://github.com/murillocosta',
+    linkedin: 'https://www.linkedin.com/in/murillocosta/',
+    email: 'murilloalcosta@gmail.com',
+  },
+];
 
-import styles from './Devs.module.css';
-
-const Devs = () => {
+export default function Devs() {
   return (
-    <div className={styles.devs}>
-        <p className={styles.titulo}>Quem Somos:</p>
-        <div className={styles.contatos}>
-            <DevCard
-              image = {imageLucas}
-              name = "Lucas Passos"
-              linkedin = {<AiOutlineLinkedin/>}
-              linkedinRef = 'https://www.linkedin.com/in/lucas--passos/'
-              github = {<AiOutlineGithub/>}
-              githubRef = 'https://github.com/LucasBinho'
-              mail = {<AiOutlineMail/>}
-              mailRef='lucas_passos@msn.com'
+    <main className="developers-page">
+
+      <section className="developers-heading">
+
+        <h1>Por trás do Vai Chuvê?</h1>
+
+        <p>
+          Um projeto que conecta tecnologia,
+          meteorologia e o cotidiano.
+        </p>
+
+      </section>
+
+      <div className="developers-grid">
+
+        {desenvolvedores.map(dev => (
+
+          <article
+            className="developer-card"
+            key={dev.nome}
+          >
+
+            <img
+              src={dev.imagem}
+              alt={`Foto de ${dev.nome}`}
+              loading="lazy"
             />
-            <DevCard
-             image = {ImageMurillo}
-             name = "Murillo Costa"
-             linkedin = {<AiOutlineLinkedin/>}
-             linkedinRef = 'https://www.linkedin.com/in/murillocosta/'
-             github = {<AiOutlineGithub/>}
-             mail = {<AiOutlineMail/>}
-             githubRef = 'https://github.com/murillocosta'
-             mailRef='murilloalcosta@gmail.com'
-            />
-        </div>
-    </div>
-  )
-};
 
+            <h2>{dev.nome}</h2>
 
+            <p>Co-developer</p>
 
-export default Devs;
+            <div className="developer-links">
+
+              <a
+                href={dev.github}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label={`GitHub de ${dev.nome}`}
+                title="GitHub"
+              >
+                <FiGithub />
+              </a>
+
+              <a
+                href={dev.linkedin}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label={`LinkedIn de ${dev.nome}`}
+                title="LinkedIn"
+              >
+                <FiLinkedin />
+              </a>
+
+              <a
+                href={`mailto:${dev.email}`}
+                aria-label={`Email de ${dev.nome}`}
+                title="Email"
+              >
+                <FiMail />
+              </a>
+
+            </div>
+
+          </article>
+
+        ))}
+
+      </div>
+
+    </main>
+  );
+}
